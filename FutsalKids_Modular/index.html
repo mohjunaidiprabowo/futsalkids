@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FutsalKids 3D World</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="startupError" style="display:none;position:fixed;inset:20% 8%;z-index:20;background:#102a43;color:white;border:2px solid #ff9f43;border-radius:16px;padding:22px;max-width:620px;margin:auto;height:max-content;font:15px/1.6 Arial,sans-serif">
+    <h2 style="margin-top:0;color:#ffcf70">FutsalKids gagal dimuat</h2>
+    <p id="startupErrorText">Periksa koneksi internet dan buka melalui Live Server.</p>
+  </div>
+  <header class="hud-top">
+    <div class="panel brand"><strong>⚽ FUTSAL<span>KIDS</span> 3D</strong><small>Dunia belajar futsal interaktif</small></div>
+    <div class="panel stats">⭐ Tendangan: <b id="kickCount">0</b><small>Jelajahi objek dan pelajari futsal</small></div>
+  </header>
+
+  <aside class="help panel">
+    <b>Kontrol</b><br>
+    WASD / tombol panah: bergerak · Mouse: putar kamera · Spasi: tendang · J: lompat · Dekati bola di udara untuk menyundul<br>
+    <b>Interaksi</b><br>
+    Dekati objek lalu tekan INTERAKSI, atau klik objek secara langsung.
+  </aside>
+
+  <footer class="controls">
+    <div id="mobilePad" class="mobile-pad" aria-label="Kontrol gerak">
+      <button data-key="ArrowUp">▲</button>
+      <button data-key="ArrowLeft">◀</button>
+      <button data-key="ArrowDown">▼</button>
+      <button data-key="ArrowRight">▶</button>
+    </div>
+    <div class="action-buttons">
+      <button class="primary" id="interactButton">✋ INTERAKSI</button>
+      <button class="kick" id="kickButton">⚽ TENDANG</button>
+      <button id="jumpButton">⬆ LOMPAT</button>
+      <button id="resetButton">↻ Reset</button>
+      <button id="cameraButton">Kamera</button>
+    </div>
+  </footer>
+
+  <section id="infoPanel" class="info-panel panel" aria-live="polite">
+    <button id="closeInfo" class="close" aria-label="Tutup">×</button>
+    <div id="infoIcon" class="info-icon">⚽</div>
+    <h2 id="infoTitle">Informasi objek</h2>
+    <div id="infoBody"></div>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
